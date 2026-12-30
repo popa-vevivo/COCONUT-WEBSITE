@@ -3,6 +3,8 @@
 # КОКОС
 **Концепт вымышленного мобильного оператора**
 
+**Демо:** [kokos-mobile.cc.cd](https://kokos-mobile.cc.cd)
+
 React · Tailwind CSS · Lucide React
 
 [Возможности](#возможности) · [Запуск](#запуск) · [Об авторе](https://github.com/popa-vevivo)
