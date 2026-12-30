@@ -1,376 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0"/>
-
-    <title>
-        КОКОС — мобильный оператор
-    </title>
-
-    <!-- GOOGLE FONTS -->
-
-    <link rel="preconnect"
-    href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap"
-    rel="stylesheet">
-
-    <!-- CSS -->
-
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b08" />
+  <meta name="description" content="КOКОС — мобильная связь нового поколения. Тарифы, интернет и сигнал, который ловит даже у Нагиева." />
+  <title>КОКОС — связь ловит даже у Нагиева</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { lime: { 300: '#d3ff7a', 400: '#baff35', 500: '#a5e61d' } }, fontFamily: { sans: ['Manrope', 'sans-serif'] } } } };
+  </script>
+  <script type="importmap">
+    {"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react"}}
+  </script>
+  <style>
+    :root{--bg-primary:#090b08;--accent-from:#d3ff7a;--accent-to:#9adb18;--card-bg:rgba(255,255,255,.045);--border:rgba(255,255,255,.105);--muted:#9a9f94;--ink:#f5f7ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg-primary);color:var(--ink);font-family:'Manrope',sans-serif;overflow-x:hidden}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}::selection{background:#baff35;color:#10120b}
+    .shell{width:min(1160px,calc(100% - 48px));margin-inline:auto}.grain:after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:60;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+    .gradient-text{background:linear-gradient(110deg,#f4ffd9 4%,#caff62 46%,#93dc17 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.glass{background:var(--card-bg);border:1px solid var(--border);backdrop-filter:blur(18px)}.nav-glass{background:rgba(9,11,8,.78);border-bottom:1px solid transparent;backdrop-filter:blur(0);transition:background .28s,border-color .28s,backdrop-filter .28s}.nav-glass.scrolled{background:rgba(9,11,8,.78);border-color:rgba(255,255,255,.08);backdrop-filter:blur(18px)}
+    .hero-in{animation:fadeInUp .8s cubic-bezier(.2,.8,.2,1) both}.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.23s}.hero-in.d3{animation-delay:.34s}.hero-in.d4{animation-delay:.46s}@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.reveal[data-delay="1"]{transition-delay:.09s}.reveal[data-delay="2"]{transition-delay:.18s}.reveal[data-delay="3"]{transition-delay:.27s}
+    .blob{position:absolute;border-radius:999px;filter:blur(72px);pointer-events:none;animation:float 9s ease-in-out infinite alternate}.blob.b2{animation-delay:-4s;animation-duration:11s}@keyframes float{0%{transform:translate3d(0,0,0) scale(.94)}100%{transform:translate3d(18px,-25px,0) scale(1.08)}}
+    .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 21px;border-radius:14px;font-weight:800;font-size:13px;letter-spacing:.015em;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}.btn:hover{transform:scale(1.045);box-shadow:0 10px 34px rgba(171,239,49,.22)}.btn-primary{color:#11150a;background:linear-gradient(120deg,var(--accent-from),var(--accent-to))}.btn-ghost{background:rgba(255,255,255,.035);border:1px solid var(--border);color:#f1f3eb}.btn-ghost:hover{border-color:rgba(186,255,53,.5)}
+    .card{transition:transform .24s,border-color .24s,box-shadow .24s}.card:hover{transform:translateY(-4px) scale(1.015);border-color:rgba(186,255,53,.35);box-shadow:0 18px 55px rgba(0,0,0,.25),0 0 30px rgba(186,255,53,.06)}.hero-orb{animation:orb 6s ease-in-out infinite;filter:drop-shadow(0 20px 75px rgba(186,255,53,.16))}@keyframes orb{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+    .signal-dot{animation:signalPulse 1.8s ease-out infinite}@keyframes signalPulse{0%{box-shadow:0 0 0 0 rgba(186,255,53,.45)}70%{box-shadow:0 0 0 9px rgba(186,255,53,0)}100%{box-shadow:0 0 0 0 rgba(186,255,53,0)}}
+    .line-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}.map-dots{background-image:radial-gradient(rgba(186,255,53,.72) 1.1px,transparent 1.6px);background-size:23px 23px}.map-ring{border:1px solid rgba(186,255,53,.15);box-shadow:0 0 40px rgba(186,255,53,.06) inset}
+    .faq details{border-bottom:1px solid rgba(255,255,255,.09)}.faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}.faq details[open] .faq-answer{grid-template-rows:1fr}.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.faq-answer>div{overflow:hidden}.faq details[open] .chev{transform:rotate(180deg);color:#baff35}.chev{transition:transform .25s,color .25s}
+    .menu-panel{animation:menuIn .2s ease both}@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.marquee{mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent)}.toast{animation:toastIn .28s ease both}@keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:767px){.shell{width:min(100% - 36px,560px)}.hero-layout{grid-template-columns:1fr!important}.hero-art{min-height:290px!important;order:-1}.hero-copy{text-align:center}.hero-actions{justify-content:center}.section-pad{padding-block:76px!important}.display-title{font-size:clamp(38px,11vw,58px)!important;letter-spacing:-.07em!important}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.step-grid{grid-template-columns:1fr!important}.step-line{display:none!important}.plan-grid{grid-template-columns:1fr!important}.plan-featured{transform:none!important}.map-canvas{height:300px!important}.footer-grid{grid-template-columns:1fr 1fr!important}.cta-layout{grid-template-columns:1fr!important;text-align:center}.cta-form{flex-direction:column!important}.cta-form input{min-height:50px}.cta-form button{min-height:50px}.nav-shell{height:68px!important}.hero-top{padding-top:112px!important}.hero-title{font-size:clamp(62px,17vw,104px)!important}.hero-slogan{font-size:clamp(34px,9vw,52px)!important}.reviews-grid{grid-template-columns:1fr!important}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
 </head>
-
-<body>
-
-<div class="bg"></div>
-
-<!-- NAVBAR -->
-
-<nav>
-
-    <div class="nav-container">
-
-        <div class="logo">
-            КО<span>КОС</span>
-        </div>
-
-        <div class="nav-links">
-
-            <a href="#">
-                Тарифы
-            </a>
-
-            <a href="#">
-                Покрытие
-            </a>
-
-            <a href="#">
-                Отзывы
-            </a>
-
-            <a href="#">
-                Подключиться
-            </a>
-
-        </div>
-
-    </div>
-
-</nav>
-
-<!-- HERO -->
-
-<section class="hero">
-
-<div class="hero-container">
-
-<div class="hero-text">
-
-<h1>
-КО<span>КОС</span>
-</h1>
-
-<div class="subtitle">
-мобильный оператор нового поколения
-</div>
-
-<div class="slogan">
-ЛОВИТ ДАЖЕ <br>
-<span>У НАГИЕВА</span>
-</div>
-
-<div class="hero-buttons">
-
-<a href="#" class="btn btn-primary">
-ПОДКЛЮЧИТЬСЯ
-</a>
-
-<a href="#" class="btn btn-secondary">
-СМОТРЕТЬ ТАРИФЫ
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="https://i.imgur.com/8Qx4B8N.png">
-
-</div>
-
-</div>
-
-</section>
-
-<!-- FEATURES -->
-
-<section class="features">
-
-<h1 class="section-title">
-ПОЧЕМУ <span>КОКОС?</span>
-</h1>
-
-<div class="features-grid">
-
-<div class="feature-card">
-
-<div class="feature-icon">
-📶
-</div>
-
-<h2>
-Связь везде
-</h2>
-
-<p>
-Работает в лифте, метро, деревне,
-подвале и общаге.
-</p>
-
-</div>
-
-<div class="feature-card">
-
-<div class="feature-icon">
-⚡
-</div>
-
-<h2>
-Быстрый интернет
-</h2>
-
-<p>
-Настолько быстрый, что мемы
-загружаются раньше мыслей.
-</p>
-
-</div>
-
-<div class="feature-card">
-
-<div class="feature-icon">
-🥥
-</div>
-
-<h2>
-Кокосовые технологии
-</h2>
-
-<p>
-Секретная технология усиления сигнала
-через силу тропиков.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- TARIFFS -->
-
-<section class="tariffs">
-
-<h1 class="section-title">
-ТАРИФЫ <span>КОКОС</span>
-</h1>
-
-<div class="tariff-grid">
-
-<div class="tariff-card">
-
-<div class="tariff-name">
-🥥 MINI
-</div>
-
-<div class="price">
-199₽
-</div>
-
-<ul>
-<li>15 ГБ интернета</li>
-<li>200 минут</li>
-<li>Безлимит на мемы</li>
-<li>5G у бабушки</li>
-</ul>
-
-<a href="#" class="tariff-btn">
-ВЫБРАТЬ
-</a>
-
-</div>
-
-<div class="tariff-card">
-
-<div class="tariff-name">
-🥥 ULTRA
-</div>
-
-<div class="price">
-399₽
-</div>
-
-<ul>
-<li>100 ГБ</li>
-<li>Безлимит</li>
-<li>Связь в метро</li>
-<li>Нагиев+ бесплатно</li>
-</ul>
-
-<a href="#" class="tariff-btn">
-ВЫБРАТЬ
-</a>
-
-</div>
-
-<div class="tariff-card">
-
-<div class="tariff-name">
-🥥 BLACK
-</div>
-
-<div class="price">
-999₽
-</div>
-
-<ul>
-<li>Интернет в подвале</li>
-<li>Приоритетная поддержка</li>
-<li>Персональный кокос</li>
-<li>Сигнал на Марсе</li>
-</ul>
-
-<a href="#" class="tariff-btn">
-ВЫБРАТЬ
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- MAP -->
-
-<section class="map">
-
-<h1 class="section-title">
-КАРТА <span>ПОКРЫТИЯ</span>
-</h1>
-
-<div class="map-box">
-
-<h2>
-КОКОС ловит почти везде
-</h2>
-
-<div class="fake-map">
-
-<div class="coverage">
-Ташкент 5G
-</div>
-
-<div class="coverage">
-Общага LTE
-</div>
-
-<div class="coverage">
-Подвал MAX
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- REVIEWS -->
-
-<section class="reviews">
-
-<h1 class="section-title">
-ОТЗЫВЫ
-</h1>
-
-<div class="review-grid">
-
-<div class="review">
-
-<p>
-“Поймал интернет в лифте.
-Теперь не выхожу.”
-</p>
-
-<h3>
-— Артём
-</h3>
-
-</div>
-
-<div class="review">
-
-<p>
-“Думал это мем.
-Оказалось реально работает.”
-</p>
-
-<h3>
-— Даня
-</h3>
-
-</div>
-
-<div class="review">
-
-<p>
-“Появилась связь в общаге.
-Все плакали.”
-</p>
-
-<h3>
-— неизвестный студент
-</h3>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- POPUP -->
-
-<div class="popup">
-🥥 Новый тариф BLACK уже доступен
-</div>
-
-<!-- FOOTER -->
-
-<footer>
-
-<h2>
-КОКОС — другие правила 🥥
-</h2>
-
-<br>
-
-support@kokos.mobile
-
-</footer>
-
-<!-- JS -->
-
-<script src="script.js"></script>
-
+<body class="grain">
+  <div id="root"></div>
+  <script type="module">
+    import React, {useEffect, useRef, useState} from 'https://esm.sh/react@18.3.1';
+    import {createRoot} from 'https://esm.sh/react-dom@18.3.1/client?external=react';
+    import {Activity, ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronDown, CircleHelp, Compass, Crown, Gauge, Globe2, Headphones, Instagram, Linkedin, MapPin, Menu, MessageCircle, Radio, Signal, Smartphone, Sparkles, Star, Twitter, Wifi, X, Zap, Github} from 'https://esm.sh/lucide-react@0.468.0?external=react';
+    const h=React.createElement;
+    const plans=[
+      {name:'MINI',tag:'Лёгкий старт',price:199,gb:'15 ГБ',minutes:'200 минут',icon:Wifi,items:['15 ГБ интернета','200 минут на всё','Безлимит на мемы','5G у бабушки']},
+      {name:'ULTRA',tag:'Для тех, кто онлайн',price:399,gb:'100 ГБ',minutes:'Безлимит минут',icon:Zap,popular:true,items:['100 ГБ скоростного интернета','Безлимитные звонки','Связь в метро и лифте','Нагиев+ включён']},
+      {name:'BLACK',tag:'Режим: легенда',price:999,gb:'∞ ГБ',minutes:'Безлимит минут',icon:Crown,items:['Интернет даже в подвале','Приоритетная поддержка','Персональный кокос','Сигнал на Марсе*']}
+    ];
+    const features=[
+      {icon:Signal,title:'Ловит, где надо',copy:'В лифте, метро, общаге и там, где обычно все поднимают телефон к потолку.'},
+      {icon:Zap,title:'Интернет быстрее мысли',copy:'Мем уже загрузился. Ты ещё только решил, что пора отвлечься.'},
+      {icon:Sparkles,title:'Кокосовые технологии',copy:'Секретная разработка. Инженеры говорят «антенна», мы говорим «магия тропиков».'},
+      {icon:Headphones,title:'Поддержка на связи',copy:'Ответим быстрее, чем сосед скажет: «а пароль от вайфая какой?».'}
+    ];
+    const reviews=[
+      {initials:'А',name:'Артём',role:'Бывший пассажир лифта',quote:'Поймал интернет в лифте. Теперь выхожу только по делам.',color:'#d3ff7a'},
+      {initials:'Д',name:'Даня',role:'Скептик, теперь ULTRA',quote:'Думал, это мем. Потом загрузилось видео в подвале. Стало не до шуток.',color:'#9ae3ff'},
+      {initials:'С',name:'Студент, имя скрыто',role:'Общежитие, корпус 4',quote:'Появилась связь в общаге. Соседи вышли в коридор просто посмотреть.',color:'#d7a5ff'}
+    ];
+    const questions=[
+      ['А КОКОС — это реально оператор?','КOКОС — концепт мобильного оператора с тарифами, картой и характером. Заявки, оплата и подключение пока демонстрационные.'],
+      ['Что значит «Нагиев+»?','Это воображаемая суперсила тарифа ULTRA. Подробности засекречены кокосовым протоколом.'],
+      ['Связь правда ловит в подвале?','По легенде КОКОС — да. В реальности здесь пока только красивый концепт и очень уверенный сигнал на макете.'],
+      ['Как подключить тариф?','Нажми «Выбрать тариф» — увидишь демонстрационное подтверждение. Реального подключения сейчас нет.'],
+      ['Почему на Марсе звёздочка?','Потому что до запуска межпланетной вышки ещё нужно договориться с марсианами. *Их ответ пока не пришёл.']
+    ];
+    const faqs=[['Тарифы','MINI · ULTRA · BLACK','Покрытие','Поддержка'],['Для тебя','Оператор','Кокосовые технологии','Отзывы'],['Возможности','Интернет','Связь везде*','Секретный режим'],['Почитать','FAQ','Условия концепта','Связаться']];
+    function Icon({as:IconComp,size=18,...props}){return h(IconComp,{size,strokeWidth:1.8,...props})}
+    function Reveal({children,className='',delay=0}){const ref=useRef(null);const [seen,setSeen]=useState(false);useEffect(()=>{const node=ref.current;if(!node)return;const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){setSeen(true);obs.disconnect()}},{threshold:.12});obs.observe(node);return()=>obs.disconnect()},[]);return h('div',{ref,className:'reveal '+(seen?'visible ':'')+className,'data-delay':delay||undefined},children)}
+    function Counter({value,suffix='',prefix=''}){const ref=useRef(null);const [n,setN]=useState(0);useEffect(()=>{let raf;const node=ref.current;if(!node)return;const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){const start=performance.now(),duration=2000;const tick=now=>{const p=Math.min((now-start)/duration,1);const next=value*(1-Math.pow(1-p,3));setN(Number.isInteger(value)?Math.round(next):Math.round(next*10)/10);if(p<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);observer.disconnect()}},{threshold:.55});observer.observe(node);return()=>{observer.disconnect();cancelAnimationFrame(raf)}},[value]);return h('span',{ref},prefix+n.toLocaleString('ru-RU')+suffix)}
+    function App(){
+      const [menu,setMenu]=useState(false),[scrolled,setScrolled]=useState(false),[yearly,setYearly]=useState(false),[toast,setToast]=useState(''),[signalIndex,setSignalIndex]=useState(0),[secret,setSecret]=useState(false);
+      const signalCopy=['ЛОВИТ ВЕЗДЕ','ДАЖЕ В ЛИФТЕ','5G В ОБЩАГЕ','НАГИЕВ В СЕТИ'];
+      useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>50);window.addEventListener('scroll',onScroll,{passive:true});const timer=setInterval(()=>setSignalIndex(v=>(v+1)%signalCopy.length),3200);const key=e=>{if(e.key.toLowerCase()==='k'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){setSecret(v=>!v);setToast('🥥 KOKOS SECRET MODE '+(!secret?'ACTIVATED':'DISABLED'))}};window.addEventListener('keydown',key);return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('keydown',key);clearInterval(timer)}},[secret]);
+      useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),3200);return()=>clearTimeout(t)},[toast]);
+      const notify=message=>{setToast(message);setMenu(false)};
+      const price=p=>yearly?Math.round(p.price*.8):p.price;
+      const ticker=h('div',{className:'shell -mt-4 pb-10'},h('div',{className:'marquee overflow-hidden border-y border-white/[.07] py-4'},h('div',{className:'flex min-w-max items-center justify-center gap-9 text-[10px] font-bold uppercase tracking-[.22em] text-white/35'},['СВЯЗЬ ВЕЗДЕ','5G ДАЖЕ У БАБУШКИ','ИНТЕРНЕТ БЕЗ ДРАМЫ','ПЕРСОНАЛЬНЫЙ КОКОС','НАГИЕВ В СЕТИ'].map(item=>h('span',{key:item,className:'flex items-center gap-9'},item,h('span',{className:'text-lime-300'},'✳'))))));
+      return h(React.Fragment,null,
+        h('div',{className:'pointer-events-none fixed inset-0 overflow-hidden z-0'},h('div',{className:'blob',style:{width:390,height:390,left:'-170px',top:'140px',background:'rgba(122,183,27,.15)'}}),h('div',{className:'blob b2',style:{width:330,height:330,right:'-130px',top:'790px',background:'rgba(151,211,53,.1)'}}),h('div',{className:'line-grid absolute inset-x-0 top-0 h-[800px] opacity-40'})),
+        h('header',{className:'nav-glass fixed inset-x-0 top-0 z-50 '+(scrolled?'scrolled':'')},h('div',{className:'shell nav-shell flex h-[78px] items-center justify-between'},
+          h('a',{href:'#home',className:'flex items-center gap-2.5 font-extrabold tracking-[-.07em] text-[23px]','aria-label':'КОКОС — главная'},h('span',{className:'flex h-9 w-9 items-center justify-center rounded-[12px] bg-lime-400 text-[#11150a] shadow-[0_0_26px_rgba(186,255,53,.2)]'},h(Icon,{as:Globe2,size:20})),h('span',null,'КО',h('span',{className:'text-lime-400'},'КОС'))),
+          h('nav',{className:'hidden items-center gap-8 text-[12px] font-semibold text-white/65 lg:flex'},[['Возможности','#features'],['Тарифы','#plans'],['Покрытие','#coverage'],['Отзывы','#reviews']].map(([label,href])=>h('a',{key:href,href,className:'transition hover:text-lime-300'},label))),
+          h('div',{className:'hidden items-center gap-3 lg:flex'},h('span',{className:'mr-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-lime-300'},h('i',{className:'signal-dot h-2 w-2 rounded-full bg-lime-400'}),signalCopy[signalIndex]),h('a',{href:'#plans',className:'btn btn-primary !min-h-[42px] !rounded-xl !px-4'},'Подключиться',h(Icon,{as:ArrowUpRight,size:15}))),
+          h('button',{className:'flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.04] lg:hidden',onClick:()=>setMenu(v=>!v),'aria-label':menu?'Закрыть меню':'Открыть меню'},h(Icon,{as:menu?X:Menu,size:20}))),
+          menu&&h('div',{className:'menu-panel absolute inset-x-0 top-full border-b border-white/10 bg-[#0a0c09]/95 px-5 pb-5 pt-2 backdrop-blur-2xl lg:hidden'},[['Возможности','#features'],['Тарифы','#plans'],['Покрытие','#coverage'],['Отзывы','#reviews'],['Вопросы','#faq']].map(([label,href])=>h('a',{key:href,href,className:'block border-b border-white/[.06] py-4 text-sm font-semibold text-white/75',onClick:()=>setMenu(false)},label)),h('a',{href:'#plans',onClick:()=>setMenu(false),className:'btn btn-primary mt-4 w-full'},'Выбрать тариф',h(Icon,{as:ArrowRight,size:16})))),
+        h('main',{className:'relative z-10'},
+          h('section',{id:'home',className:'hero-top shell grid min-h-[760px] grid-cols-[1.02fr_.98fr] items-center gap-10 pb-16 pt-[145px] hero-layout'},
+            h('div',{className:'hero-copy'},h('div',{className:'hero-in d1 mb-7 inline-flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/[.07] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.15em] text-lime-200'},h(Icon,{as:Sparkles,size:14}), 'Новый оператор. Старые проблемы — мимо.'),
+              h('h1',{className:'hero-title hero-in d2 m-0 text-[clamp(76px,10vw,130px)] font-extrabold leading-[.78] tracking-[-.095em]'},h('span',{className:'gradient-text'},'КОКОС')),
+              h('p',{className:'hero-in d3 mt-7 text-[clamp(16px,2vw,20px)] font-medium leading-relaxed text-white/55'},'Мобильная связь нового поколения. Смелая связь. ',h('span',{className:'text-white/85'},'Кокосовая связь.'),h('br'), 'Сигнал ловит даже там, где надежда уже пропала.'),
+              h('div',{className:'hero-slogan hero-in d3 mt-7 text-[clamp(40px,5.1vw,66px)] font-extrabold leading-[.94] tracking-[-.075em]'},'ЛОВИТ ДАЖЕ',h('br'),h('span',{className:'gradient-text'},'У НАГИЕВА')),
+              h('div',{className:'hero-actions hero-in d4 mt-9 flex flex-wrap items-center gap-3'},h('a',{href:'#plans',className:'btn btn-primary'},'Выбрать тариф',h(Icon,{as:ArrowRight,size:16})),h('a',{href:'#features',className:'btn btn-ghost'},'Как это работает',h(Icon,{as:ArrowDown,size:15}))),
+              h('div',{className:'hero-in d4 mt-8 flex items-center gap-3 text-[11px] text-white/40'},h('div',{className:'flex -space-x-2'},['#d3ff7a','#94d8ff','#e2a8ff'].map((c,i)=>h('span',{key:i,className:'flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#090b08] text-[9px] font-extrabold text-[#111]',style:{background:c}},['К','О','С'][i]))),h('span',null,'Тарифы, проверенные легендой и здравым смыслом'))),
+            h('div',{className:'hero-art relative flex min-h-[470px] items-center justify-center'},h('div',{className:'absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime-300/10 map-ring'}),h('div',{className:'absolute left-1/2 top-1/2 h-[245px] w-[245px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime-300/10 map-ring'}),h('div',{className:'hero-orb relative flex h-[224px] w-[224px] items-center justify-center rounded-[42%_58%_53%_47%/43%_43%_57%_57%] border border-lime-100/20 bg-[radial-gradient(circle_at_33%_27%,#e0ff9c_0,#b1eb42_24%,#557c0c_71%,#283b08_100%)] shadow-[inset_-24px_-28px_45px_rgba(8,15,0,.48),inset_12px_14px_30px_rgba(255,255,255,.22)]'},h('div',{className:'absolute inset-[14px] rounded-[inherit] border border-white/10 opacity-70'}),h('div',{className:'relative text-center text-[#172006]'},h(Icon,{as:Radio,size:48,strokeWidth:1.5,className:'mx-auto mb-2'}),h('div',{className:'text-[11px] font-extrabold tracking-[.28em]'},'SIGNAL'),h('div',{className:'mt-1 text-[9px] font-bold tracking-[.18em] opacity-65'},'КОКОС 5G'))),
+              h('div',{className:'glass absolute left-[2%] top-[15%] rounded-2xl px-4 py-3 shadow-2xl'},h('div',{className:'flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-lime-200'},h('i',{className:'signal-dot h-2 w-2 rounded-full bg-lime-400'}),'Сигнал найден'),h('div',{className:'mt-1.5 text-[12px] font-bold'},signalCopy[signalIndex])),
+              h('div',{className:'glass absolute bottom-[15%] right-[1%] rounded-2xl px-4 py-3'},h('div',{className:'flex items-center gap-2 text-[10px] uppercase tracking-wider text-white/45'},h(Icon,{as:MapPin,size:13}),'Последняя проверка'),h('div',{className:'mt-1 text-[12px] font-bold'},'Подвал · 2 этаж вниз')),
+              h('div',{className:'absolute bottom-[6%] left-[12%] flex items-center gap-2 rounded-full border border-white/10 bg-[#0d100b]/75 px-3 py-2 text-[9px] font-semibold tracking-wide text-white/50'},h(Icon,{as:Activity,size:13,className:'text-lime-300'}),'СЕТЬ СТАБИЛЬНА. НАСТРОЕНИЕ — ТОЖЕ.'))),
+          ticker,
+          h('section',{id:'features',className:'section-pad shell py-32'},h(Reveal,{className:'mx-auto mb-14 max-w-2xl text-center'},h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ЗАБУДЬ ПРО «НЕТ СЕТИ»'),h('h2',{className:'display-title m-0 text-[clamp(46px,6vw,72px)] font-extrabold leading-[.98] tracking-[-.075em]'},'ПОЧЕМУ ',h('span',{className:'gradient-text'},'КОКОС?')),h('p',{className:'mx-auto mt-5 max-w-xl text-sm leading-7 text-white/45'},'Мы собрали всё, чего не хватало обычной связи, и добавили кокос. Потому что можем.')),
+            h('div',{className:'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'},features.map((f,i)=>h(Reveal,{key:f.title,delay:i%4},h('article',{className:'card glass h-full rounded-[26px] p-6'},h('div',{className:'mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-lime-300/15 bg-lime-300/[.08] text-lime-300'},h(Icon,{as:f.icon,size:22})),h('h3',{className:'text-[17px] font-extrabold tracking-tight'},f.title),h('p',{className:'mt-3 text-[12px] leading-[1.8] text-white/45'},f.copy),h('div',{className:'mt-7 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.16em] text-lime-300/70'},h('span',{className:'h-px w-5 bg-lime-300/50'}),'КОКОС КАЧЕСТВО'))))))),
+          h('section',{className:'section-pad py-24'},h('div',{className:'shell'},h(Reveal,{className:'glass rounded-[30px] px-5 py-10 sm:px-10 sm:py-12'},h('div',{className:'stat-grid grid grid-cols-4 gap-4'},[[99.9,'%','примерно'],[5,'G','где-то'],[24,'/7','да хоть ночью'],[0,'','поводов паниковать']].map(([value,suffix,label],i)=>h('div',{key:label,className:'px-1 text-center'},h('div',{className:'text-[clamp(33px,5vw,58px)] font-extrabold leading-none tracking-[-.08em]'},h('span',{className:'gradient-text'},h(Counter,{value,suffix}))),h('div',{className:'mt-3 text-[9px] font-bold uppercase leading-relaxed tracking-[.13em] text-white/35'},label),i<3&&h('div',{className:'hidden'}))))),h('p',{className:'mt-4 text-center text-[9px] text-white/25'},'Цифры — часть концепта. Проверка покрытия пока работает только на воображении.'))),
+          h('section',{id:'plans',className:'section-pad shell py-32'},h(Reveal,{className:'mb-12 flex flex-wrap items-end justify-between gap-6'},h('div',null,h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ТВОЯ СВЯЗЬ — ТВОИ ПРАВИЛА'),h('h2',{className:'display-title m-0 text-[clamp(46px,6vw,72px)] font-extrabold leading-[.95] tracking-[-.075em]'},'ТАРИФЫ ',h('span',{className:'gradient-text'},'КОКОС'))),h('div',{className:'flex items-center gap-3 rounded-full border border-white/10 bg-white/[.035] p-1.5'},h('button',{className:'rounded-full px-4 py-2 text-[10px] font-bold '+(!yearly?'bg-white/10 text-white':'text-white/45'),onClick:()=>setYearly(false)},'Месяц'),h('button',{className:'rounded-full px-4 py-2 text-[10px] font-bold '+(yearly?'bg-white/10 text-white':'text-white/45'),onClick:()=>setYearly(true)},'Год',h('span',{className:'ml-1 text-lime-300'},'−20%')))),
+            h('div',{className:'plan-grid grid grid-cols-3 gap-4'},plans.map((p,i)=>h(Reveal,{key:p.name,delay:i},h('article',{className:'card relative flex h-full flex-col overflow-hidden rounded-[28px] border '+(p.popular?'border-lime-300/35 bg-[linear-gradient(145deg,rgba(186,255,53,.12),rgba(255,255,255,.035)_42%,rgba(255,255,255,.02))] shadow-[0_12px_50px_rgba(151,211,53,.07)]':'border-white/10 bg-white/[.035]')+' p-6 sm:p-7 '+(p.popular?'lg:scale-[1.035] plan-featured':'')},p.popular&&h('div',{className:'absolute right-4 top-4 rounded-full bg-lime-300 px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[.1em] text-[#171d0c]'},'Популярный'),h('div',{className:'flex items-center gap-3'},h('div',{className:'flex h-10 w-10 items-center justify-center rounded-xl '+(p.popular?'bg-lime-300 text-[#171d0c]':'bg-white/[.07] text-lime-300')},h(Icon,{as:p.icon,size:19})),h('div',null,h('h3',{className:'text-lg font-extrabold tracking-tight'},p.name),h('div',{className:'mt-0.5 text-[10px] text-white/40'},p.tag))),h('div',{className:'mt-8 flex items-end gap-1'},h('span',{className:'text-[54px] font-extrabold leading-none tracking-[-.09em] '+(p.popular?'gradient-text':'')},price(p)),h('span',{className:'mb-1 text-sm font-bold text-white/45'},'₽'),h('span',{className:'mb-1.5 text-[10px] text-white/35'},'/ мес')),h('div',{className:'mt-3 text-xs font-bold text-white/70'},p.gb,' интернета',h('span',{className:'px-2 text-white/20'},'·'),p.minutes),h('div',{className:'my-6 h-px bg-white/[.08]'}),h('ul',{className:'mb-8 space-y-3.5'},p.items.map(item=>h('li',{key:item,className:'flex items-start gap-2.5 text-[11px] leading-relaxed text-white/65'},h('span',{className:'mt-[1px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-lime-300/10 text-lime-300'},h(Icon,{as:Check,size:11,strokeWidth:2.7})),item))),h('button',{className:'btn mt-auto w-full '+(p.popular?'btn-primary':'btn-ghost'),onClick:()=>notify('🥥 '+p.name+' выбран. В реальности пока подключается только воображение.')},'Выбрать тариф',h(Icon,{as:ArrowRight,size:15}))))),h('p',{className:'mt-7 text-center text-[9px] text-white/28'},'* Тарифы и цены — демонстрационные. Подключение пока не производится.')),
+          h('section',{id:'coverage',className:'section-pad shell py-24'},h(Reveal,{className:'mb-12 text-center'},h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ГЕОГРАФИЯ УВЕРЕННОСТИ'),h('h2',{className:'display-title m-0 text-[clamp(43px,6vw,70px)] font-extrabold tracking-[-.075em]'},'ПОКРЫТИЕ ',h('span',{className:'gradient-text'},'КОКОС'))),h(Reveal,{className:'glass relative overflow-hidden rounded-[30px] p-4 sm:p-7'},h('div',{className:'mb-4 flex flex-wrap items-center justify-between gap-3 px-2'},h('div',null,h('h3',{className:'font-extrabold'},'Карта невероятного покрытия'),h('p',{className:'mt-1 text-[10px] text-white/40'},'Тапни по метке, чтобы проверить легенду')),h('div',{className:'flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/[.06] px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-lime-200'},h('i',{className:'signal-dot h-2 w-2 rounded-full bg-lime-400'}),'Доступно почти везде')),
+            h('div',{className:'map-canvas map-dots relative h-[390px] overflow-hidden rounded-[22px] border border-white/[.06] bg-[#0b0f08]'},h('div',{className:'absolute inset-0 bg-[radial-gradient(ellipse_at_48%_50%,rgba(152,204,53,.1),transparent_55%)]'}),h('svg',{viewBox:'0 0 900 360',className:'absolute inset-0 h-full w-full opacity-35',preserveAspectRatio:'xMidYMid slice'},h('path',{d:'M0 215 C110 150 120 250 210 185 S320 130 390 190 S510 230 565 155 S690 95 770 175 S850 220 900 145',fill:'none',stroke:'#a8dc48',strokeWidth:'1.2',strokeDasharray:'5 8'}),h('path',{d:'M40 300 C150 250 230 290 330 235 S470 280 560 220 S720 265 840 205',fill:'none',stroke:'#a8dc48',strokeWidth:'1',strokeDasharray:'3 9'})),
+              [['Ташкент 5G','22%','28%'],['Общага LTE','56%','54%'],['Подвал MAX','75%','32%'],['У Нагиева','37%','74%']].map(([name,left,top],i)=>h('button',{key:name,className:'absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border border-lime-300/20 bg-[#11170b]/90 px-3 py-2 text-left shadow-[0_8px_30px_rgba(0,0,0,.35)] transition hover:scale-105 hover:border-lime-300/60',style:{left,top},onClick:()=>notify('📡 '+name+': сигнал легендарный')},h('div',{className:'flex items-center gap-2 text-[9px] font-bold text-white/85'},h('i',{className:'signal-dot h-1.5 w-1.5 rounded-full bg-lime-300'}),name),h('div',{className:'mt-1 pl-3.5 text-[8px] uppercase tracking-wider text-lime-300/60'},i===3?'Особое покрытие':'Покрытие КОКОС'))),h('div',{className:'absolute bottom-4 left-4 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[8px] text-white/35'},h(Icon,{as:Compass,size:12,className:'mr-1 inline text-lime-300'}),'Карта концепта · не для навигации')))),
+          h('section',{id:'how',className:'section-pad shell py-28'},h(Reveal,{className:'mb-14 text-center'},h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ПО ПЛАНУ. ИЛИ ПО КОКОСУ.'),h('h2',{className:'display-title m-0 text-[clamp(42px,6vw,68px)] font-extrabold tracking-[-.075em]'},'ПОДКЛЮЧИТЬСЯ ',h('span',{className:'gradient-text'},'ЛЕГКО'))),h('div',{className:'step-grid relative grid grid-cols-3 gap-7'},h('div',{className:'step-line absolute left-[16%] right-[16%] top-8 border-t border-dashed border-lime-300/20'}),[['01',Smartphone,'Выбери тариф','MINI для старта. ULTRA, если у тебя 48 вкладок. BLACK — если просто нравится чёрный.'],['02',BadgeCheck,'Оставь заявку','Секундное дело. Кокосовая система уже приготовилась удивляться.'],['03',Signal,'Лови сигнал','Иди в лифт. Спускайся в подвал. Проверь легенду лично.']].map(([num,ic,title,copy],i)=>h(Reveal,{key:num,delay:i,className:'relative text-center'},h('div',{className:'relative mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-[20px] border border-lime-300/20 bg-[#11150d] text-lime-300 shadow-[0_0_32px_rgba(186,255,53,.08)]'},h(Icon,{as:ic,size:24}),h('span',{className:'absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-lime-500 text-[9px] font-extrabold text-[#13180a]'},num),h('h3',{className:'text-base font-extrabold'},title),h('p',{className:'mx-auto mt-3 max-w-[290px] text-[11px] leading-[1.8] text-white/45'},copy))))),
+          h('section',{id:'reviews',className:'section-pad shell py-28'},h(Reveal,{className:'mb-12 flex flex-wrap items-end justify-between gap-5'},h('div',null,h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ГОЛОСА ИЗ СЕТИ'),h('h2',{className:'display-title m-0 text-[clamp(44px,6vw,70px)] font-extrabold tracking-[-.075em]'},'ГОВОРЯТ ',h('span',{className:'gradient-text'},'ЛЮДИ'))),h('div',{className:'flex items-center gap-2 text-xs font-bold text-white/45'},h('span',{className:'flex text-lime-300'},Array.from({length:5},(_,i)=>h(Icon,{key:i,as:Star,size:14,fill:'currentColor'}))),'Легендарно, говорят')),
+            h('div',{className:'reviews-grid grid grid-cols-3 gap-4'},reviews.map((r,i)=>h(Reveal,{key:r.name,delay:i},h('article',{className:'card glass rounded-[24px] p-6'},h('div',{className:'flex items-center justify-between'},h('div',{className:'flex gap-1 text-lime-300'},Array.from({length:5},(_,n)=>h(Icon,{key:n,as:Star,size:12,fill:'currentColor'}))),h(Icon,{as:MessageCircle,size:17,className:'text-white/20'})),h('p',{className:'my-7 min-h-[62px] text-[14px] font-semibold leading-[1.7] text-white/78'},'“'+r.quote+'”'),h('div',{className:'flex items-center gap-3 border-t border-white/[.07] pt-4'},h('div',{className:'flex h-10 w-10 items-center justify-center rounded-full text-xs font-extrabold text-[#111]',style:{background:r.color}},r.initials),h('div',null,h('div',{className:'text-xs font-extrabold'},r.name),h('div',{className:'mt-1 text-[9px] text-white/38'},r.role))))))),h('p',{className:'mt-5 text-center text-[9px] text-white/25'},'Отзывы демонстрационные. Персонажи — часть концепта, не абоненты оператора.')),
+          h('section',{id:'faq',className:'section-pad shell py-28'},h('div',{className:'grid gap-12 lg:grid-cols-[.75fr_1.25fr]'},h(Reveal,null,h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ВОПРОСЫ, КОТОРЫЕ ВОЗНИКАЮТ'),h('h2',{className:'display-title m-0 text-[clamp(44px,6vw,68px)] font-extrabold leading-[.98] tracking-[-.075em]'},'ЧТО-ТО ',h('span',{className:'gradient-text'},'ЕЩЁ?')),h('p',{className:'mt-5 max-w-sm text-sm leading-7 text-white/45'},'Собрали ответы. Остальные вопросы отправляй прямиком в кокосовую службу поддержки.'),h('div',{className:'mt-7 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.035] px-4 py-3 text-[10px] font-semibold text-white/55'},h(Icon,{as:CircleHelp,size:16,className:'text-lime-300'}),'Поддержка всегда на связи*')),h(Reveal,{className:'faq'},questions.map(([q,a],i)=>h('details',{key:q,className:'group'},h('summary',{className:'flex min-h-[68px] items-center justify-between gap-4 py-4 text-[12px] font-bold text-white/80'},h('span',null,h('span',{className:'mr-4 text-[9px] font-bold text-lime-300/60'},String(i+1).padStart(2,'0')),q),h(Icon,{as:ChevronDown,size:17,className:'chev shrink-0 text-white/40'})),h('div',{className:'faq-answer'},h('div',null,h('p',{className:'pb-5 pl-8 pr-8 text-[11px] leading-[1.8] text-white/45'},a))))))))),
+          h('section',{className:'section-pad shell py-24'},h(Reveal,{className:'relative overflow-hidden rounded-[32px] border border-lime-200/15 bg-[radial-gradient(ellipse_at_75%_0%,rgba(186,255,53,.19),transparent_45%),linear-gradient(135deg,#141b0c,#0d100b_60%,#171f0d)] px-6 py-10 sm:px-12 sm:py-14'},h('div',{className:'pointer-events-none absolute -right-12 -top-28 h-72 w-72 rounded-full border border-lime-200/10'},h('div',{className:'absolute inset-7 rounded-full border border-lime-200/10'},h('div',{className:'absolute inset-7 rounded-full border border-lime-200/10'}))),h('div',{className:'cta-layout relative grid grid-cols-[1fr_.9fr] items-center gap-10'},h('div',null,h('div',{className:'mb-4 text-[10px] font-extrabold uppercase tracking-[.22em] text-lime-300'},'ПОДПИШИСЬ НА КОКОСОВЫЕ НОВОСТИ'),h('h2',{className:'m-0 max-w-xl text-[clamp(35px,5vw,56px)] font-extrabold leading-[.98] tracking-[-.075em]'},'ПУСТЬ СИГНАЛ ',h('span',{className:'gradient-text'},'БУДЕТ С ТОБОЙ')),h('p',{className:'mt-4 text-xs leading-6 text-white/45'},'Новые тарифы, новости вышек и внезапные сообщения от Нагиева. Иногда.' )),h('form',{className:'cta-form flex gap-2 rounded-2xl border border-white/10 bg-black/20 p-2',onSubmit:e=>{e.preventDefault();notify('🥥 Записали! Кокосовая почта получила сообщение (демо).');e.currentTarget.reset()}},h('input',{type:'email',required:true,placeholder:'Твоя почта','aria-label':'Электронная почта',className:'min-w-0 flex-1 bg-transparent px-3 text-xs text-white outline-none placeholder:text-white/30'}),h('button',{className:'btn btn-primary !min-h-[45px] !rounded-xl !px-4',type:'submit'},'Подписаться',h(Icon,{as:ArrowRight,size:14}))))),h('p',{className:'relative mt-4 text-center text-[9px] text-white/30'},'Никаких спам-голубей. Только демонстрационная форма.'))),
+        h('footer',{className:'relative z-10 border-t border-white/[.07]'},h('div',{className:'shell py-14'},h('div',{className:'footer-grid grid grid-cols-[1.3fr_repeat(4,1fr)] gap-7'},h('div',null,h('a',{href:'#home',className:'flex items-center gap-2 font-extrabold tracking-[-.07em] text-xl'},h('span',{className:'flex h-8 w-8 items-center justify-center rounded-[10px] bg-lime-400 text-[#11150a]'},h(Icon,{as:Globe2,size:17})),'КОКОС'),h('p',{className:'mt-4 max-w-[220px] text-[10px] leading-[1.8] text-white/38'},'Мобильный оператор нового поколения. По крайней мере, на этой странице.'),h('div',{className:'mt-5 flex gap-2'},[[Github,'https://github.com/popa-vevivo/COCONUT-WEBSITE'],[Twitter,'#social'],[Linkedin,'#social'],[Instagram,'#social'],[MessageCircle,'https://t.me/vevivo_studio']].map(([ic,href])=>h('a',{key:href+String(ic),href,target:href.startsWith('http')?'_blank':undefined,rel:href.startsWith('http')?'noreferrer':undefined,'aria-label':ic===Github?'GitHub':ic===Twitter?'Twitter':ic===Linkedin?'LinkedIn':ic===Instagram?'Instagram':'Telegram',className:'flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-white/50 transition hover:border-lime-300/30 hover:text-lime-300'},h(Icon,{as:ic,size:15}))))),faqs.map((group,i)=>h('div',{key:i},h('div',{className:'mb-4 text-[9px] font-extrabold uppercase tracking-[.18em] text-white/70'},group[0]),group.slice(1).map((item,j)=>h('a',{key:item,href:(i===0&&j===1)?'#coverage':i===0&&j===2?'#faq':i===1&&j===3?'#reviews':i===2&&j===3?'#faq':'#features',className:'mb-3 block text-[10px] text-white/38 transition hover:text-lime-200'},item))))),h('div',{className:'mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/[.07] pt-5 text-[9px] text-white/28'},h('span',null,'© 2026 КОКОС MOBILE. Все сигналы совпадений случайны.'),h('span',null,'* Концепт мобильного оператора. Реальные тарифы и подключение отсутствуют.')))),
+        toast&&h('div',{role:'status',className:'toast fixed bottom-5 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-lime-300/20 bg-[#13170e]/95 px-4 py-3 text-xs font-semibold shadow-[0_18px_60px_rgba(0,0,0,.45)] backdrop-blur-xl'},h('span',{className:'text-lg'},'🥥'),toast,h('button',{className:'ml-2 text-white/35 hover:text-white',onClick:()=>setToast(''),'aria-label':'Закрыть'},h(Icon,{as:X,size:14}))),
+        secret&&h('div',{className:'pointer-events-none fixed inset-0 z-[70] border-[5px] border-lime-300/35 shadow-[inset_0_0_120px_rgba(186,255,53,.12)]'}));
+    }
+    createRoot(document.getElementById('root')).render(h(App));
+  </script>
 </body>
 </html>
